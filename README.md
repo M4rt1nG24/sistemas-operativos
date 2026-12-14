@@ -8,10 +8,6 @@ Este repositorio contiene el manual de administración, los scripts de automatiz
 - **Aragón Dilia** (`@dilia-aragon`)
 - **Rey Cristo** (`@cristo-rey`)
 
-### Enlaces del Proyecto
-- **Manual publicado (GitHub Pages):** https://M4rt1nG24.github.io/com10-g01/
-- **Repositorio de código y evidencias:** https://github.com/M4rt1nG24/com10-g01
-
 ### Estructura del Repositorio
 - `index.md`: Manual completo de administración y seguridad publicado en GitHub Pages.
 - `scripts/auditoria.sh`: Script de auditoría preventiva de permisos, SUID/SGID, usuarios huérfanos y cuentas UID 0.
