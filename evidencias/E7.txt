@@ -1,0 +1,29 @@
+mclavijo@com10-g01:~$ whoami; hostname; TZ=America/Bogota date
+mclavijo
+com10-g01
+Sun Dec  6 20:28:10 -05 2026
+mclavijo@com10-g01:~$ sudo bash /usr/local/sbin/respaldo.sh; ls -lh /mnt/respaldo
+Respaldo completado exitosamente: /mnt/respaldo/respaldo_datos_20261206_202810.tar.gz
+total 16K
+drwx------ 2 root root 12K Dec  1 10:00 lost+found
+-rw-r--r-- 1 root root 642 Dec  6 20:28 respaldo_datos_20261206_202810.tar.gz
+mclavijo@com10-g01:~$ sudo mkdir -p /tmp/restaurar
+mclavijo@com10-g01:~$ sudo tar --acls --xattrs -xzpf /mnt/respaldo/respaldo_datos_20261206_202810.tar.gz -C /tmp/restaurar
+mclavijo@com10-g01:~$ sudo diff -r /srv/datos /tmp/restaurar/srv/datos
+mclavijo@com10-g01:~$ getfacl -p /tmp/restaurar/srv/datos/docentes
+# file: /tmp/restaurar/srv/datos/docentes
+# owner: root
+# group: docentes
+# flags: -s-
+user::rwx
+group::rwx
+group:docentes:rwx
+group:lectura_auditoria:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:docentes:rwx
+default:group:lectura_auditoria:r-x
+default:mask::rwx
+default:other::---

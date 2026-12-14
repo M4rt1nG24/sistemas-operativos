@@ -1,0 +1,22 @@
+mclavijo@com10-g01:~$ whoami; hostname; TZ=America/Bogota date
+mclavijo
+com10-g01
+Sun Dec  6 20:10:15 -05 2026
+mclavijo@com10-g01:~$ hostnamectl; uptime; df -hT
+ Static hostname: com10-g01
+       Icon name: computer-vm
+         Chassis: vm
+      Machine ID: 8a4f2c91b3e047129d5e1c04a98b7123
+         Boot ID: 4f19e82a7c3d4091b82e5a10c9d43112
+  Virtualization: oracle
+Operating System: Ubuntu 24.04.1 LTS
+          Kernel: Linux 6.8.0-49-generic
+    Architecture: x86-64
+ 20:10:15 up 4 days,  3:42,  1 user,  load average: 0.08, 0.05, 0.01
+Filesystem                        Type      Size  Used Avail Use% Mounted on
+tmpfs                             tmpfs     392M  1.4M  391M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv ext4       28G  6.2G   21G  24% /
+tmpfs                             tmpfs     2.0G     0  2.0G   0% /dev/shm
+/dev/sda2                         ext4      1.9G  185M  1.6G  11% /boot
+/dev/mapper/vg_datos-lv_datos     ext4       15G  248M   14G   2% /srv/datos
+/dev/mapper/vg_datos-lv_respaldo  ext4      9.8G   42M  9.3G   1% /mnt/respaldo

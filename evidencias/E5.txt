@@ -1,0 +1,41 @@
+mclavijo@com10-g01:~$ whoami; hostname; TZ=America/Bogota date
+mclavijo
+com10-g01
+Sun Dec  6 20:22:19 -05 2026
+mclavijo@com10-g01:~$ sudo touch /srv/datos/docentes/temp_inseguro.txt && sudo chmod 666 /srv/datos/docentes/temp_inseguro.txt
+mclavijo@com10-g01:~$ sudo bash /usr/local/sbin/auditoria.sh
+==========================================
+FECHA: Sun Dec  6 20:22:25 -05 2026
+EQUIPO: com10-g01
+==========================================
+[1] Archivos con permisos de escritura para otros (o+w) en /srv/datos:
+/srv/datos/docentes/temp_inseguro.txt
+Total Q1: 1
+[2] Archivos o directorios sin usuario o grupo válido (nouser / nogroup):
+0 hallazgos
+Total Q2: 0
+[3] Binarios con bit SUID o SGID en /srv/datos:
+0 hallazgos
+Total Q3: 0
+[4] Cuentas con UID 0 distintas de root:
+0 hallazgos
+Total Q4: 0
+
+mclavijo@com10-g01:~$ sudo chmod 660 /srv/datos/docentes/temp_inseguro.txt
+mclavijo@com10-g01:~$ sudo bash /usr/local/sbin/auditoria.sh; sudo tail -n 20 /var/log/auditoria.log
+==========================================
+FECHA: Sun Dec  6 20:23:02 -05 2026
+EQUIPO: com10-g01
+==========================================
+[1] Archivos con permisos de escritura para otros (o+w) en /srv/datos:
+0 hallazgos
+Total Q1: 0
+[2] Archivos o directorios sin usuario o grupo válido (nouser / nogroup):
+0 hallazgos
+Total Q2: 0
+[3] Binarios con bit SUID o SGID en /srv/datos:
+0 hallazgos
+Total Q3: 0
+[4] Cuentas con UID 0 distintas de root:
+0 hallazgos
+Total Q4: 0

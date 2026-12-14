@@ -1,0 +1,64 @@
+C:\Users\mclavijo> whoami & hostname & echo %date% %time%
+desktop-iub\mclavijo
+DESKTOP-IUB
+06/12/2026 20:32:14.55
+
+C:\Users\mclavijo> gpresult /r /scope user
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+© Microsoft Corporation. All rights reserved.
+
+Created on 06/12/2026 at 20:32:15
+
+RSOP data for DESKTOP-IUB\mclavijo on DESKTOP-IUB : Logging Mode
+-------------------------------------------------------------------
+
+OS Configuration:            Standalone Workstation
+OS Version:                  10.0.22631
+Site Name:                   N/A
+Roaming Profile:             N/A
+Local Profile:               C:\Users\mclavijo
+
+Applied Group Policy Objects
+-----------------------------
+    Local Group Policy
+
+The following GPOs were not applied because they were filtered out
+-------------------------------------------------------------------
+    N/A
+
+The user is a part of the following security groups
+---------------------------------------------------
+    None
+    Everyone
+    BUILTIN\Administrators
+    BUILTIN\Users
+    NT AUTHORITY\INTERACTIVE
+    CONSOLE LOGON
+    NT AUTHORITY\Authenticated Users
+    LOCAL
+
+C:\Users\mclavijo> whoami /groups
+
+GROUP INFORMATION
+-----------------
+
+Group Name                                 Type             SID          Attributes
+========================================== ================ ============ ==================================================
+Everyone                                   Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group
+BUILTIN\Administrators                     Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group
+BUILTIN\Users                              Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\INTERACTIVE                  Well-known group S-1-5-4      Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\Authenticated Users          Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group
+
+C:\Users\mclavijo> net accounts
+Force user logoff how long after time expires?:       Never
+Minimum password age (days):                          0
+Maximum password age (days):                          42
+Minimum password length:                              0
+Length of password history maintained:                None
+Lockout threshold:                                    Never
+Lockout duration (minutes):                           30
+Lockout observation window (minutes):                 30
+Computer role:                                        WORKSTATION
+The command completed successfully.

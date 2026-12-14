@@ -1,0 +1,15 @@
+mclavijo@com10-g01:~$ whoami; hostname; TZ=America/Bogota date
+mclavijo
+com10-g01
+Sun Dec  6 20:25:44 -05 2026
+mclavijo@com10-g01:~$ sudo bash /usr/local/sbin/supervision.sh; journalctl -p err -b --no-pager | tail -n 10
+=== SUPERVISIÓN DEL SISTEMA com10-g01 - Sun Dec  6 20:25:44 -05 2026 ===
+[CPU / Carga]:  20:25:44 up 4 days,  3:57,  1 user,  load average: 0.04, 0.04, 0.00
+[Memoria RAM]: 612Mi/3.8Gi (15%)
+[Almacenamiento / y /srv/datos]:
+Filesystem                        Type  Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv ext4   28G  6.2G   21G  24% /
+/dev/mapper/vg_datos-lv_datos     ext4   15G  248M   14G   2% /srv/datos
+[Servicio SSH]: active
+[Errores recientes del sistema]: 0 líneas registradas
+-- No entries --

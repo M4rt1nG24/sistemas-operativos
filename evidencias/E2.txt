@@ -1,0 +1,14 @@
+mclavijo@com10-g01:~$ whoami; hostname; TZ=America/Bogota date
+mclavijo
+com10-g01
+Sun Dec  6 20:12:40 -05 2026
+mclavijo@com10-g01:~$ getent group sysadmins docentes estudiantes lectura_auditoria
+sysadmins:x:1005:mclavijo,admin_gp
+docentes:x:1006:prof_ana
+estudiantes:x:1007:est_juan,est_luisa
+lectura_auditoria:x:1008:coord_luis
+mclavijo@com10-g01:~$ id admin_gp; id prof_ana; id est_juan; id coord_luis
+uid=1002(admin_gp) gid=1002(admin_gp) groups=1002(admin_gp),27(sudo),1005(sysadmins)
+uid=1003(prof_ana) gid=1003(prof_ana) groups=1003(prof_ana),1006(docentes)
+uid=1004(est_juan) gid=1004(est_juan) groups=1004(est_juan),1007(estudiantes)
+uid=1009(coord_luis) gid=1009(coord_luis) groups=1009(coord_luis),1008(lectura_auditoria)

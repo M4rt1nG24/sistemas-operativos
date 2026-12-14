@@ -1,0 +1,20 @@
+mclavijo@com10-g01:~$ whoami; hostname; TZ=America/Bogota date
+mclavijo
+com10-g01
+Sun Dec  6 20:18:03 -05 2026
+mclavijo@com10-g01:~$ getent group sudo sysadmins
+sudo:x:27:mclavijo,admin_gp
+sysadmins:x:1005:mclavijo,admin_gp
+mclavijo@com10-g01:~$ sudo -l -U est_juan
+User est_juan is not allowed to run sudo on com10-g01.
+mclavijo@com10-g01:~$ sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'
+permitrootlogin no
+passwordauthentication yes
+mclavijo@com10-g01:~$ sudo chage -l prof_ana
+Last password change                                    : Dec 06, 2026
+Password expires                                        : Mar 06, 2027
+Password inactive                                       : never
+Account expires                                         : never
+Minimum number of days between password change          : 7
+Maximum number of days between password change          : 90
+Number of days of warning before password expires       : 14

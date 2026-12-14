@@ -1,0 +1,35 @@
+mclavijo@com10-g01:~$ whoami; hostname; TZ=America/Bogota date
+mclavijo
+com10-g01
+Sun Dec  6 20:15:11 -05 2026
+mclavijo@com10-g01:~$ ls -ld /srv/datos/*
+drwxrwxrwt 2 root root        4096 Dec  6 20:14 /srv/datos/comun
+drwxrws---+ 2 root docentes    4096 Dec  6 20:14 /srv/datos/docentes
+drwxrws---+ 2 root estudiantes 4096 Dec  6 20:14 /srv/datos/estudiantes
+mclavijo@com10-g01:~$ getfacl -p /srv/datos/docentes
+# file: /srv/datos/docentes
+# owner: root
+# group: docentes
+# flags: -s-
+user::rwx
+group::rwx
+group:docentes:rwx
+group:lectura_auditoria:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:docentes:rwx
+default:group:lectura_auditoria:r-x
+default:mask::rwx
+default:other::---
+
+mclavijo@com10-g01:~$ sudo -u est_juan touch /srv/datos/docentes/prueba.txt
+touch: cannot touch '/srv/datos/docentes/prueba.txt': Permission denied
+mclavijo@com10-g01:~$ sudo -u prof_ana bash -c 'umask 0022; echo dato > /srv/datos/docentes/informe.txt'; ls -l /srv/datos/docentes/informe.txt
+-rw-rw----+ 1 prof_ana docentes 5 Dec  6 20:15 /srv/datos/docentes/informe.txt
+mclavijo@com10-g01:~$ sudo -u coord_luis cat /srv/datos/docentes/informe.txt; sudo -u coord_luis bash -c 'echo mas >> /srv/datos/docentes/informe.txt'
+dato
+bash: /srv/datos/docentes/informe.txt: Permission denied
+mclavijo@com10-g01:~$ sudo -u est_juan touch /srv/datos/comun/aviso.txt; sudo -u est_luisa rm -f /srv/datos/comun/aviso.txt
+rm: cannot remove '/srv/datos/comun/aviso.txt': Operation not permitted
